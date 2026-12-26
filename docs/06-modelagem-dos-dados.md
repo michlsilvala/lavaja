@@ -20,14 +20,14 @@ Todo pedido começa como "pendente" e pode passar para "aceito", "recusado" ou "
 
 ## Tabelas
 
-| Tabela | Campos | Requisitos |
-|---|---|---|
-| lava_jatos | id, nome, endereco, latitude, longitude, whatsapp (obrigatório) | RF01, RF02, RF05 |
-| users | id, nome, email, senha, tipo (dono ou funcionário), lava_jato_id | RF04, RF07 |
-| servicos | id, lava_jato_id, nome, preco | RF02 |
-| fotos | id, lava_jato_id, caminho, ordem | RF02 |
-| horarios_funcionamento | id, lava_jato_id, dia_semana, abre, fecha | RF02, RF03 |
-| pedidos | id, lava_jato_id, nome, telefone, carro, horario, situacao, respondido_por, respondido_em | RF03, RF06 |
+| Tabela                 | Campos                                                                                    | Requisitos       |
+| ---------------------- | ----------------------------------------------------------------------------------------- | ---------------- |
+| lava_jatos             | id, nome, endereco, latitude, longitude, whatsapp (obrigatório)                           | RF01, RF02, RF05 |
+| users                  | id, nome, email, senha, tipo (dono ou funcionário), lava_jato_id                          | RF04, RF07       |
+| servicos               | id, lava_jato_id, nome, preco                                                             | RF02             |
+| fotos                  | id, lava_jato_id, caminho, ordem                                                          | RF02             |
+| horarios_funcionamento | id, lava_jato_id, dia_semana, abre, fecha                                                 | RF02, RF03       |
+| pedidos                | id, lava_jato_id, nome, telefone, carro, horario, situacao, respondido_por, respondido_em | RF03, RF06       |
 
 ## Como as tabelas se ligam
 

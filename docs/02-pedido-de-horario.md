@@ -2,9 +2,9 @@
 
 Descrição
 
-*Problema: o dono pode não querer mostrar "lotado" nem ficar atualizando o site o dia todo.*
+_Problema: o dono pode não querer mostrar "lotado" nem ficar atualizando o site o dia todo._
 
-*Decisão: o morador pede um horário, e o lava-jato aceita ou recusa.*
+_Decisão: o morador pede um horário, e o lava-jato aceita ou recusa._
 
 ## Decidir como funciona o pedido de horário
 
