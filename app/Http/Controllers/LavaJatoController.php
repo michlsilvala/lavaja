@@ -26,4 +26,14 @@ class LavaJatoController extends Controller
             'lavaJatos' => LavaJato::with('fotos')->orderBy('nome')->get(['id', 'nome', 'endereco']),
         ]);
     }
+
+    public function show(LavaJato $lavaJato): Response
+    {
+        // Busca também as fotos, os serviços e os horários desse lava-jato
+        $lavaJato->load(['fotos', 'servicos', 'horarios']);
+
+        return Inertia::render('lava-jatos/Show', [
+            'lavaJato' => $lavaJato,
+        ]);
+    }
 }

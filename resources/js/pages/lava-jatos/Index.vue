@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Essa página exibe a lista de Lava Jatos disponíveis para agendamento
 // Essa linha importa os componentes necessários do Inertia.js e dos ícones Lucide para serem usados na página
-import { Head } from '@inertiajs/vue3';
+import { Head, Link } from '@inertiajs/vue3';
 import { Car, ChevronRight, MapPin } from '@lucide/vue';
 // Define as propriedades esperadas pelo componente, incluindo a lista de Lava Jatos disponíveis
 defineProps<{
@@ -52,34 +52,42 @@ defineProps<{
                     :key="lavaJato.id"
                     class="overflow-hidden rounded-2xl border border-[#bfc8c9] bg-white"
                 >
-                    <!-- Mostra a primeira foto; sem foto, mostra o carrinho -->
-                    <img
-                        v-if="lavaJato.fotos.length"
-                        :src="`/${lavaJato.fotos[0].caminho}`"
-                        :alt="`Foto do ${lavaJato.nome}`"
-                        class="h-40 w-full object-cover"
-                    />
-                    <div
-                        v-else
-                        class="flex h-40 items-center justify-center bg-[#ccddde]"
-                    >
-                        <Car class="size-12 text-[#004349]" />
-                    </div>
-
-                    <div class="flex items-center justify-between gap-3 p-4">
-                        <div class="min-w-0">
-                            <h2 class="text-lg font-semibold">
-                                {{ lavaJato.nome }}
-                            </h2>
-                            <p class="mt-1 flex gap-1 text-sm text-[#3f484a]">
-                                <MapPin
-                                    class="size-5 shrink-0 text-[#004349]"
-                                />
-                                {{ lavaJato.endereco }}
-                            </p>
+                    <Link :href="`/lava-jatos/${lavaJato.id}`" class="block">
+                        <!-- Mostra a primeira foto; sem foto, mostra o carrinho -->
+                        <img
+                            v-if="lavaJato.fotos.length"
+                            :src="`/${lavaJato.fotos[0].caminho}`"
+                            :alt="`Foto do ${lavaJato.nome}`"
+                            class="h-40 w-full object-cover"
+                        />
+                        <div
+                            v-else
+                            class="flex h-40 items-center justify-center bg-[#ccddde]"
+                        >
+                            <Car class="size-12 text-[#004349]" />
                         </div>
-                        <ChevronRight class="size-6 shrink-0 text-[#004349]" />
-                    </div>
+
+                        <div
+                            class="flex items-center justify-between gap-3 p-4"
+                        >
+                            <div class="min-w-0">
+                                <h2 class="text-lg font-semibold">
+                                    {{ lavaJato.nome }}
+                                </h2>
+                                <p
+                                    class="mt-1 flex gap-1 text-sm text-[#3f484a]"
+                                >
+                                    <MapPin
+                                        class="size-5 shrink-0 text-[#004349]"
+                                    />
+                                    {{ lavaJato.endereco }}
+                                </p>
+                            </div>
+                            <ChevronRight
+                                class="size-6 shrink-0 text-[#004349]"
+                            />
+                        </div>
+                    </Link>
                 </li>
             </ul>
         </main>

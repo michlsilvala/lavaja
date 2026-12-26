@@ -8,6 +8,9 @@ use Illuminate\Support\Facades\Route;
 // define a rota inicial que exibe a lista de Lava Jatos cadastrados no sistema
 Route::get('/', [LavaJatoController::class, 'index'])->name('home');
 
+// define a rota para exibir os detalhes de um Lava Jato específico, identificado pelo seu ID na URL
+Route::get('/lava-jatos/{lavaJato}', [LavaJatoController::class, 'show'])->name('lava-jatos.show');
+
 // define um grupo de rotas que requer autenticação e verificação de e-mail
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'Dashboard')->name('dashboard');

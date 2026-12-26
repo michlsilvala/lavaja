@@ -12,7 +12,7 @@ class LavaJato extends Model
     /** @return HasMany<Foto, $this> */
     public function fotos(): HasMany
     {
-        return $this->hasMany(Foto::class);
+        return $this->hasMany(Foto::class)->orderBy('ordem');
     }
 
     // Um lava-jato oferece vários serviços
@@ -26,6 +26,6 @@ class LavaJato extends Model
     /** @return HasMany<HorarioFuncionamento, $this> */
     public function horarios(): HasMany
     {
-        return $this->hasMany(HorarioFuncionamento::class);
+        return $this->hasMany(HorarioFuncionamento::class)->orderBy('dia_semana')->orderBy('abre');
     }
 }
