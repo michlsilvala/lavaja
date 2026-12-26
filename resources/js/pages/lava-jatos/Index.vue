@@ -5,7 +5,12 @@ import { Head } from '@inertiajs/vue3';
 import { Car, ChevronRight, MapPin } from '@lucide/vue';
 // Define as propriedades esperadas pelo componente, incluindo a lista de Lava Jatos disponíveis
 defineProps<{
-    lavaJatos: { id: number; nome: string; endereco: string }[];
+    lavaJatos: {
+        id: number;
+        nome: string;
+        endereco: string;
+        fotos: { id: number; caminho: string }[];
+    }[];
 }>();
 </script>
 
@@ -47,7 +52,15 @@ defineProps<{
                     :key="lavaJato.id"
                     class="overflow-hidden rounded-2xl border border-[#bfc8c9] bg-white"
                 >
+                    <!-- Mostra a primeira foto; sem foto, mostra o carrinho -->
+                    <img
+                        v-if="lavaJato.fotos.length"
+                        :src="`/${lavaJato.fotos[0].caminho}`"
+                        :alt="`Foto do ${lavaJato.nome}`"
+                        class="h-40 w-full object-cover"
+                    />
                     <div
+                        v-else
                         class="flex h-40 items-center justify-center bg-[#ccddde]"
                     >
                         <Car class="size-12 text-[#004349]" />

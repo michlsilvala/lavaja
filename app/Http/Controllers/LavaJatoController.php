@@ -23,7 +23,7 @@ class LavaJatoController extends Controller
     public function index(): Response
     {
         return Inertia::render('lava-jatos/Index', [
-            'lavaJatos' => LavaJato::orderBy('nome')->get(['id', 'nome', 'endereco']),
+            'lavaJatos' => LavaJato::with('fotos')->orderBy('nome')->get(['id', 'nome', 'endereco']),
         ]);
     }
 }

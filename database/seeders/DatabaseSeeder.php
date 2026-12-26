@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call(LavaJatoSeeder::class);
+        $this->call(FotoSeeder::class);
 
         // User::factory(10)->create();
 
