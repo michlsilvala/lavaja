@@ -65,7 +65,8 @@ return [
     |
     */
 
-    'timezone' => 'UTC',
+    // Configura o fuso horário padrão da aplicação para o horário de Recife (Brasil)
+    'timezone' => 'America/Recife',
 
     /*
     |--------------------------------------------------------------------------
