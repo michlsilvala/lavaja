@@ -17,6 +17,11 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(LavaJatoSeeder::class);
         $this->call(FotoSeeder::class);
+        // essa linha chama o seeder de serviços do lava jato
+        // garantindo que os serviços estejam cadastrados antes de popular os horários de funcionamento
+        // chama o seeder de serviços do lava jato
+        $this->call(ServicoSeeder::class);
+        $this->call(HorarioFuncionamentoSeeder::class);
 
         // User::factory(10)->create();
 
