@@ -11,7 +11,10 @@ void createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
     layout: (name) => {
         switch (true) {
-            case name === 'Welcome':
+            // Essa linha vai fazer com que as páginas de Lava Jatos não utilizem nenhum layout
+            case name.startsWith('lava-jatos/'):
+                // Retorna null para indicar que não será utilizado nenhum layout para páginas de Lava Jatos
+                // Isso é útil quando queremos que essas páginas tenham um design completamente personalizado sem herdar o layout padrão do aplicativo
                 return null;
             case name.startsWith('auth/'):
                 return AuthLayout;
