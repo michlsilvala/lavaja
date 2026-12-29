@@ -28,4 +28,11 @@ class LavaJato extends Model
     {
         return $this->hasMany(HorarioFuncionamento::class)->orderBy('dia_semana')->orderBy('abre');
     }
+
+    // Um lava-jato recebe vários pedidos
+    /** @return HasMany<Pedido, $this> */
+    public function pedidos(): HasMany
+    {
+        return $this->hasMany(Pedido::class);
+    }
 }
