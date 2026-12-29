@@ -22,7 +22,7 @@ class LavaJatoController extends Controller
     // Retorna a view 'lava-jatos/Index' com a lista de Lava Jatos ordenados por nome
     public function index(): Response
     {
-        return Inertia::render('lava-jatos/Index', [
+        return Inertia::render('lava-jatos/Lista', [
             'lavaJatos' => LavaJato::with('fotos')->orderBy('nome')->get(['id', 'nome', 'endereco']),
         ]);
     }
@@ -32,7 +32,7 @@ class LavaJatoController extends Controller
         // Busca também as fotos, os serviços e os horários desse lava-jato
         $lavaJato->load(['fotos', 'servicos', 'horarios']);
 
-        return Inertia::render('lava-jatos/Show', [
+        return Inertia::render('lava-jatos/Detalhes', [
             'lavaJato' => $lavaJato,
         ]);
     }
