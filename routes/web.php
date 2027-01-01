@@ -3,9 +3,8 @@
 // importa as classes necessárias para definir rotas no Laravel
 use App\Http\Controllers\LavaJatoController;
 // define a rota para listar os Lava Jatos cadastrados no sistema
-use Illuminate\Support\Facades\Route;
-
 use App\Http\Controllers\PedidoController;
+use Illuminate\Support\Facades\Route;
 
 // define a rota inicial que exibe a lista de Lava Jatos cadastrados no sistema
 Route::get('/', [LavaJatoController::class, 'index'])->name('home');
