@@ -66,6 +66,7 @@ class PedidoTest extends TestCase
         ]);
     }
 
+    // Essa linha vai definir a função test_recusa_com_menos_de_uma_hora, que é um teste automatizado para verificar se o sistema recusa pedidos feitos com menos de uma hora de antecedência. A função envia uma requisição POST para criar um pedido com um horário de 10:30, que está a menos de uma hora do horário atual (10:00). Em seguida, ela verifica se há erros na sessão relacionados ao campo 'horario' e confirma que nenhum pedido foi salvo no banco de dados, garantindo que a validação de antecedência esteja funcionando corretamente.
     public function test_recusa_com_menos_de_uma_hora(): void
     {
         $this->post("/lava-jatos/{$this->lavaJato->id}/pedidos", $this->dados('10:30'))

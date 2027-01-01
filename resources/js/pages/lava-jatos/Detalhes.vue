@@ -15,6 +15,7 @@ import type { Horario } from '@/lib/horarios';
 
 const props = defineProps<{
     lavaJato: {
+        id: number;
         nome: string;
         endereco: string;
         latitude: string;
@@ -217,6 +218,16 @@ function formatarPreco(preco: string): string {
                 <p v-else class="mt-2 text-[#3f484a]">
                     Nenhum serviço cadastrado.
                 </p>
+
+                <!-- Fica sempre visível no rodapé -->
+                <div class="sticky bottom-0 bg-[#f8fafa] py-4">
+                    <Link
+                        :href="`/lava-jatos/${lavaJato.id}/pedir-horario`"
+                        class="flex h-12 items-center justify-center rounded-xl bg-[#004349] font-semibold text-white"
+                    >
+                        Pedir horário
+                    </Link>
+                </div>
             </div>
         </main>
     </div>

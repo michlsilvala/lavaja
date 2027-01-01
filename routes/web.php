@@ -12,6 +12,9 @@ Route::get('/', [LavaJatoController::class, 'index'])->name('home');
 // define a rota para exibir os detalhes de um Lava Jato específico, identificado pelo seu ID na URL
 Route::get('/lava-jatos/{lavaJato}', [LavaJatoController::class, 'show'])->name('lava-jatos.show');
 
+// mostra o formulário de pedido de horário
+Route::get('/lava-jatos/{lavaJato}/pedir-horario', [PedidoController::class, 'create'])->name('pedidos.create');
+
 // recebe o formulário de pedido de horário
 Route::post('/lava-jatos/{lavaJato}/pedidos', [PedidoController::class, 'store'])->name('pedidos.store');
 

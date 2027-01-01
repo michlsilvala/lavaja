@@ -14,6 +14,7 @@ defineProps<{
 }>();
 </script>
 
+<!-- Essa linha vai exibir a lista de Lava Jatos -->
 <template>
     <Head title="Lava-jatos" />
 
@@ -28,6 +29,7 @@ defineProps<{
                         LavaJá
                     </div>
 
+                    <!-- Essa linha vai exibir o local do Lava Jato -->
                     <span
                         class="flex items-center gap-1 rounded-full bg-[#fcc019] px-2 py-1 text-[0.8rem] font-extrabold tracking-[0.07em] text-[#251a00]"
                     >
